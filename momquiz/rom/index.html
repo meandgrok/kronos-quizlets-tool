@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="DEX_DARK" data-maker="kronos">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MOMQUIZ</title>
+  <link rel="stylesheet" href="app.css?v=20261119-roles" />
+  <script src="/skins/dsc-load.js" data-rom="kronos.mom" data-pick></script>
+</head>
+<body>
+  <header class="dex-shell" data-deck-chrome data-deck-drag data-deck-drag-root data-deck-controls="min,max,close">
+    <span class="dex-shell-spine" aria-hidden="true"></span>
+    <span class="chip dex-shell-chip" data-deck-menu title="kronos.mom · Menu">MOM</span>
+    <span class="title dex-shell-mark" data-shell-stamp="KEPT">MOMQUIZ</span>
+    <span class="spacer"></span>
+    <span class="dex-shell-tape" aria-hidden="true"></span>
+    <div data-deck-window-controls></div>
+  </header>
+  <div class="page">
+  <main class="card">
+    <p class="step" id="step"></p>
+    <h1 id="ask"></h1>
+    <section id="stage"></section>
+    <footer class="nav">
+      <button type="button" id="back" class="quiet">back</button>
+      <p class="status" id="status"></p>
+      <button type="button" id="go">next</button>
+    </footer>
+  </main>
+  </div>
+  <script src="app.js?v=20261023b"></script>
+</body>
+</html>

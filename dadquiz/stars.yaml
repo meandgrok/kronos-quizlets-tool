@@ -1,0 +1,9 @@
+# stars.yaml - DADQUIZ gold-star rules. All suggestions from DESIGN.md; tune freely.
+# Stars only ever get added. Set-down never costs stars.
+always: 1            # one star for anything marked done, however small
+bonus:
+  carried over: 1    # finishing something carried over from an earlier day
+  hard or big: 1     # marked difficulty hard or effort big
+  came back: 1       # picked back up after it was set down
+  proud of: 1        # a written proud-of line
+cap: 3               # most stars one activity can earn

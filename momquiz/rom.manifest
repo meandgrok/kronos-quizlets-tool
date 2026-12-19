@@ -1,0 +1,16 @@
+{
+  "title": "MOMQUIZ",
+  "sku": "kronos.mom",
+  "id": "momquiz",
+  "profile": "desk",
+  "width": 520,
+  "height": 640,
+  "debug": false,
+  "rom_dir": "rom",
+  "port": 43351,
+  "description": "Mood of me. A six-step quizlet: mood, texture, gut pick, and three awareness lines.",
+  "producer_id": "kronos",
+  "producer": "KRONOS",
+  "producer_chip": "kronos",
+  "dsc": {"tokens": 1, "override": true}
+}

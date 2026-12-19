@@ -1,0 +1,124 @@
+/* DADQUIZ - kronos.dad - doing cards, a done form, a star shelf. */
+/* skinroles2 20261119: rules read --dq-* working tokens only.
+ * Block 1 = layout. Block 2 = DADQUIZ's own look (its paper-and-navy, unchanged). Block 3 maps every token
+ * to the shared --dex-role-* answers while a skin is painted; the title bar is then dex-shell.css.
+ * Gold stars stay gold in every skin (they are the reward, not chrome).
+ * Lint: vendor/skins/tools/skin_lint.py (target 0). Guide: vendor/skins/docs/SHADE_SPEC.md */
+:root {
+  --dq-caption: 40px;
+}
+
+/* DADQUIZ's own look */
+:root:not([data-dsc-skin]) {
+  --dq-desk: #e8e6df;
+  --dq-card: #fbfaf6;
+  --dq-ink: #26241f;
+  --dq-ink-soft: #57524a;
+  --dq-muted: #948d80;
+  --dq-rule: #dcd7cb;
+  --dq-accent: #3f5a7a;
+  --dq-accent-soft: #e5ebf2;
+  --dq-star: #d9a21b;
+  --dq-star-soft: #fbf1d4;
+  --dq-sheet: #fff;
+  --dq-field: #fff;
+  --dq-field-ink: var(--dq-ink);
+  --dq-field-edge: var(--dq-rule);
+  --dq-chrome-bg: var(--dq-card);
+  --dq-chrome-rule: var(--dq-rule);
+  --dq-tab-edge: var(--dq-rule);
+  --dq-tab-on: var(--dq-accent);
+  --dq-tab-on-ink: var(--dq-card);
+  --dq-go: var(--dq-accent);
+  --dq-go-ink: var(--dq-card);
+  --dq-pill: var(--dq-card);
+  --dq-pill-ink: var(--dq-ink);
+  --dq-pill-edge: var(--dq-rule);
+  --dq-pick-on: var(--dq-accent-soft);
+  --dq-pick-on-edge: var(--dq-accent);
+  --dq-serif: Georgia, "Times New Roman", serif;
+  --dq-sans: "Segoe UI", system-ui, sans-serif;
+  --dq-r: 10px;
+  --dq-pill-r: 999px;
+  color-scheme: light;
+}
+
+/* With a skin: every token answers from the shared roles */
+:root[data-dsc-skin] {
+  --dq-caption: calc(var(--dex-role-bar-h) + 4px);
+  --dq-desk: var(--dex-role-app);
+  --dq-card: var(--dex-role-card);
+  --dq-ink: var(--dex-role-card-ink);
+  --dq-ink-soft: var(--dex-role-mute);
+  --dq-muted: var(--dex-role-mute);
+  --dq-rule: var(--dex-role-edge);
+  --dq-accent: var(--dex-role-select-mark);
+  --dq-accent-soft: var(--dex-role-hover);
+  --dq-star: #d9a21b;
+  --dq-star-soft: color-mix(in srgb, var(--dq-star) 22%, var(--dex-role-btn));
+  --dq-sheet: var(--dex-role-panel);
+  --dq-field: var(--dex-role-field);
+  --dq-field-ink: var(--dex-role-field-ink);
+  --dq-field-edge: var(--dex-role-field-edge);
+  --dq-chrome-bg: var(--dex-role-bar);
+  --dq-chrome-rule: var(--dex-role-bar-edge);
+  --dq-tab-edge: var(--dex-role-btn-edge);
+  --dq-tab-on: var(--dex-role-select);
+  --dq-tab-on-ink: var(--dex-role-select-ink);
+  --dq-go: var(--dex-role-btn-primary);
+  --dq-go-ink: var(--dex-role-btn-primary-ink);
+  --dq-pill: var(--dex-role-btn);
+  --dq-pill-ink: var(--dex-role-btn-ink);
+  --dq-pill-edge: var(--dex-role-btn-edge);
+  --dq-pick-on: var(--dex-role-hover);
+  --dq-pick-on-edge: var(--dex-role-select-mark);
+  --dq-serif: var(--dex-font-display);
+  --dq-sans: var(--dex-role-font);
+  --dq-r: var(--dex-role-radius);
+  --dq-pill-r: var(--dex-role-pin-radius);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { padding: var(--dq-caption) 14px 14px; background: var(--dq-desk); color: var(--dq-ink); font: 15px/1.45 var(--dq-sans); }
+button, input, textarea, select { font: inherit; color: inherit; }
+.dq-chrome { position: fixed; top: 0; left: 0; right: 0; z-index: 2; }
+:where(:root:not([data-dsc-skin])) .dq-chrome { height: var(--dq-caption); display: flex; align-items: center; gap: 10px; padding: 0 10px; background: var(--dq-chrome-bg); border-bottom: 1px solid var(--dq-chrome-rule); }
+/* skinroles: dex-shell.css paints the bar; it stays pinned to the top like the own look */
+:root[data-dsc-skin] .dex-shell.dq-chrome { position: fixed; }
+:root:not([data-dsc-skin]) .dex-shell-spine, :root:not([data-dsc-skin]) .dex-shell-tape { display: none; }
+:where(:root:not([data-dsc-skin])) .dq-mark { background: none; border: 0; padding: 0; cursor: pointer; }
+:where(:root:not([data-dsc-skin])) .dq-title { font: 600 13px var(--dq-sans); letter-spacing: .2em; }
+:where(:root:not([data-dsc-skin])) .dq-code { font: 11px var(--dq-sans); color: var(--dq-muted); letter-spacing: .1em; }
+.dq-drag { flex: 1; align-self: stretch; }
+.card { max-width: 560px; margin: 12px auto 0; background: var(--dq-card); border: 1px solid var(--dq-rule); border-radius: var(--dq-r); padding: 14px 18px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--dq-tab-edge); background: none; border-radius: var(--dq-pill-r); padding: 4px 14px; cursor: pointer; }
+.tabs button.on { background: var(--dq-tab-on); border-color: var(--dq-tab-on); color: var(--dq-tab-on-ink); }
+h2 { font: 400 20px var(--dq-serif); margin: 14px 0 8px; }
+form.start, form.done { display: grid; gap: 8px; }
+input[type=text], textarea { width: 100%; border: 1px solid var(--dq-field-edge); border-radius: var(--dq-r); padding: 8px 10px; background: var(--dq-field); color: var(--dq-field-ink); }
+textarea { min-height: 70px; resize: vertical; }
+.go { justify-self: start; background: var(--dq-go); color: var(--dq-go-ink); border: 0; border-radius: var(--dq-r); padding: 7px 16px; cursor: pointer; }
+.quiet { background: none; border: 0; color: var(--dq-muted); cursor: pointer; padding: 4px 6px; }
+.act { border: 1px solid var(--dq-rule); border-radius: var(--dq-r); padding: 10px 12px; margin: 8px 0; background: var(--dq-sheet); }
+.act-title { font: 400 18px var(--dq-serif); }
+.act-meta { font-size: 12px; color: var(--dq-muted); }
+.act-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.act-row button { border: 1px solid var(--dq-pill-edge); background: var(--dq-pill); color: var(--dq-pill-ink); border-radius: var(--dq-pill-r); padding: 3px 12px; cursor: pointer; }
+.act-row button.done-btn { border-color: var(--dq-star); background: var(--dq-star-soft); }
+.picks { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.picks .lbl { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--dq-muted); width: 100%; }
+.picks button { border: 1px solid var(--dq-pill-edge); background: none; border-radius: var(--dq-pill-r); padding: 3px 12px; cursor: pointer; }
+.picks button.on { background: var(--dq-pick-on); border-color: var(--dq-pick-on-edge); }
+.stars { color: var(--dq-star); letter-spacing: .1em; }
+.gold { text-align: center; padding: 30px 0; }
+.gold .stars { font-size: 44px; }
+.gold p { font: 400 22px var(--dq-serif); margin: 8px 0 0; }
+.tally { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.tally div { border: 1px solid var(--dq-rule); border-radius: var(--dq-r); padding: 8px 4px; background: var(--dq-sheet); }
+.tally b { display: block; font: 400 24px var(--dq-serif); color: var(--dq-star); }
+.tally span { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--dq-muted); }
+.days { display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--dq-ink-soft); }
+.proud { font-style: italic; color: var(--dq-ink-soft); }
+.status { min-height: 1.3em; margin: 8px 0 0; text-align: center; color: var(--dq-ink-soft); font-size: 13px; }

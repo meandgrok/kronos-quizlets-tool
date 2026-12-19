@@ -1,0 +1,214 @@
+/* MOMQUIZ - kronos.mom - a short card, one step at a time.
+ * Own look is DEX_DARK with KRONOS gold. With a skin the title bar is the shared dex-shell.css and every
+ * --mq-* token answers from --dex-role-* (a skin can still reach --mq-* in roms/kronos.mom.css). */
+/* skinroles2 20261119: rules read --mq-* working tokens only.
+ * Block 1 = layout. Block 2 = MOMQUIZ's own look (the DEX_DARK literals it always baked in, KRONOS gold
+ * below). Block 3 maps every token to the shared --dex-role-* answers while a skin is painted.
+ * Lint: vendor/skins/tools/skin_lint.py (target 0). Guide: vendor/skins/docs/SHADE_SPEC.md */
+:root {
+  --dex-cap-h: 36px;
+  --dex-scroll-size: 8px;
+  /* type scale */
+  --mq-fs-xs: 11px;
+  --mq-fs-sm: 13px;
+  --mq-fs-md: 15px;
+  --mq-fs-lg: 22px;
+  --mq-fs-xl: 24px;
+  --mq-fs-xxl: 30px;
+  /* scrollbars read the skin's --dex-scroll-* (own look: the literals below) */
+  --mq-scroll-track: var(--dex-scroll-track);
+  --mq-scroll-rule: var(--dex-scroll-rule);
+  --mq-scroll-thumb: var(--dex-scroll-thumb);
+  --mq-scroll-thumb-edge: var(--dex-scroll-thumb-edge);
+  --mq-scroll-thumb-hover: var(--dex-scroll-thumb-hover);
+}
+
+/* MOMQUIZ's own look (DEX_DARK values, KRONOS gold from the block after this one) */
+:root:not([data-dsc-skin]) {
+  --dex-cap-bg: #0a0c12;
+  --dex-cap-ink: #d8dee8;
+  --dex-cap-rule: rgba(120, 140, 200, 0.35);
+  --dex-panel: #12151e;
+  --dex-panel-hi: #1c2030;
+  --dex-well: #0e1016;
+  --dex-hover: rgba(106, 140, 255, 0.18);
+  --dex-ghost-rule: rgba(216, 222, 232, 0.18);
+  --dex-ink: #e4e8f0;
+  --dex-mute: #8b93a7;
+  --dex-mute-hi: #9aa3b8;
+  --dex-accent: #6a8cff;
+  --dex-accent-lo: #4a6ad4;
+  --dex-radius: 10px;
+  --dex-font: "Segoe UI", system-ui, sans-serif;
+  --dex-font-chip: "Special Elite", "Courier New", monospace;
+  --dex-chip-ink: #0a0c12;
+  --dex-scroll-track: #0a0c12;
+  --dex-scroll-rule: rgba(120, 140, 200, 0.18);
+  --dex-scroll-thumb: linear-gradient(180deg, #4a5a88 0%, #2a3458 100%);
+  --dex-scroll-thumb-edge: #1a2038;
+  --dex-scroll-thumb-hover: linear-gradient(180deg, #6a8cff 0%, #3a4a88 100%);
+
+  --mq-desk: var(--dex-well);
+  --mq-card: var(--dex-panel);
+  --mq-field: var(--dex-well);
+  --mq-field-ink: var(--dex-ink);
+  --mq-field-edge: var(--dex-ghost-rule);
+  --mq-ink: var(--dex-ink);
+  --mq-ink-soft: var(--dex-mute-hi);
+  --mq-muted: var(--dex-mute);
+  --mq-rule: var(--dex-ghost-rule);
+  --mq-accent: var(--dex-accent);
+  --mq-accent-soft: var(--dex-hover);
+  --mq-choice: var(--dex-panel);
+  --mq-choice-ink: var(--dex-ink);
+  --mq-chosen: var(--dex-accent-lo);
+  --mq-chosen-ink: var(--dex-ink);
+  --mq-go: var(--dex-accent);
+  --mq-go-ink: var(--dex-chip-ink);
+  --mq-kept: var(--dex-accent);
+  --mq-chip-bg: var(--dex-accent);
+  --mq-chip-ink: var(--dex-chip-ink);
+  --mq-chip-font: var(--dex-font-chip);
+  --mq-chip-r: 4px;
+  --mq-pill-r: 999px;
+  --mq-thumb-r: 4px;
+  --mq-r: var(--dex-radius);
+  --mq-sans: var(--dex-font);
+  --mq-display: var(--dex-font);
+  --mq-cap-bg: var(--dex-cap-bg);
+  --mq-cap-ink: var(--dex-cap-ink);
+  --mq-cap-rule: var(--dex-cap-rule);
+  --mq-hbtn: var(--dex-panel-hi);
+  --mq-hbtn-rule: var(--dex-cap-rule);
+  --mq-hbtn-r: 4px;
+  --mq-hbtn-bevel: none;
+  --mq-hbtn-hover: var(--dex-hover);
+}
+
+/* KRONOS gold, own look only. Gold #e6c23a is KRONOS's rim color in ROM_DECK\cases\BASICS.romfit\types\icon.css.
+ * With a skin, maker accents come from the skin's makers.css (KRONOS is not in it yet). */
+:root:not([data-dsc-skin])[data-maker="kronos"] {
+  --dex-accent: #e6c23a;
+  --dex-accent-lo: #b8961e;
+  --dex-cap-rule: rgba(210, 180, 90, 0.35);
+  --dex-scroll-rule: rgba(210, 180, 90, 0.18);
+  --dex-hover: rgba(230, 194, 58, 0.16);
+  --dex-scroll-thumb: #6a5a28;
+  --dex-scroll-thumb-hover: #b8961e;
+  --mq-chosen-ink: #0a0c12;
+}
+
+/* With a skin: every token answers from the shared roles */
+:root[data-dsc-skin] {
+  --mq-desk: var(--dex-role-app);
+  --mq-card: var(--dex-role-card);
+  --mq-field: var(--dex-role-field);
+  --mq-field-ink: var(--dex-role-field-ink);
+  --mq-field-edge: var(--dex-role-field-edge);
+  --mq-ink: var(--dex-role-card-ink);
+  --mq-ink-soft: var(--dex-role-mute);
+  --mq-muted: var(--dex-role-mute);
+  --mq-rule: var(--dex-role-edge);
+  --mq-accent: var(--dex-role-select-mark);
+  --mq-accent-soft: var(--dex-role-hover);
+  --mq-choice: var(--dex-role-btn);
+  --mq-choice-ink: var(--dex-role-btn-ink);
+  --mq-chosen: var(--dex-role-select);
+  --mq-chosen-ink: var(--dex-role-select-ink);
+  --mq-go: var(--dex-role-btn-primary);
+  --mq-go-ink: var(--dex-role-btn-primary-ink);
+  --mq-kept: var(--dex-role-select-mark);
+  --mq-chip-bg: var(--dex-role-chip);
+  --mq-chip-ink: var(--dex-role-chip-ink);
+  --mq-chip-font: var(--dex-role-font-label);
+  --mq-chip-r: var(--dex-role-radius-sm);
+  --mq-pill-r: var(--dex-role-pin-radius);
+  --mq-thumb-r: var(--dex-role-radius-sm);
+  --mq-r: var(--dex-role-radius);
+  --mq-sans: var(--dex-role-font);
+  --mq-display: var(--dex-font-display);
+  --mq-cap-bg: var(--dex-role-bar);
+  --mq-cap-ink: var(--dex-role-bar-ink);
+  --mq-cap-rule: var(--dex-role-bar-edge);
+  --mq-hbtn: var(--dex-role-btn);
+  --mq-hbtn-rule: var(--dex-role-btn-edge);
+  --mq-hbtn-r: var(--dex-role-radius-sm);
+  --mq-hbtn-bevel: var(--dex-role-btn-bevel);
+  --mq-hbtn-hover: var(--dex-role-btn-hover);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--mq-desk); color: var(--mq-ink); font: var(--mq-fs-md)/1.45 var(--mq-sans); }
+button, input, textarea { font: inherit; color: inherit; }
+
+/* DEX title bar - same structure and rules as cc.tfc. Own look only (:where keeps the old specificity);
+ * with a skin the header is dex-shell.css. */
+:where(:root:not([data-dsc-skin])) header[data-deck-chrome] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--dex-cap-h);
+  flex: 0 0 var(--dex-cap-h);
+  padding: 0 8px;
+  background: var(--mq-cap-bg);
+  color: var(--mq-cap-ink);
+  border-bottom: 1px solid var(--mq-cap-rule);
+  cursor: grab;
+  user-select: none;
+}
+:where(:root:not([data-dsc-skin])) .chip {
+  cursor: pointer;
+  font-family: var(--mq-chip-font);
+  font-size: var(--mq-fs-xs);
+  letter-spacing: 0.06em;
+  background: var(--mq-chip-bg);
+  color: var(--mq-chip-ink);
+  padding: 2px 6px;
+  border-radius: var(--mq-chip-r);
+}
+.title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--mq-fs-sm); }
+.spacer { flex: 1; }
+:where(:root:not([data-dsc-skin])) header button {
+  background: var(--mq-hbtn);
+  color: inherit;
+  border: 1px solid var(--mq-hbtn-rule);
+  border-radius: var(--mq-hbtn-r);
+  padding: 2px 8px;
+  cursor: pointer;
+  font: inherit;
+  box-shadow: var(--mq-hbtn-bevel);
+}
+:where(:root:not([data-dsc-skin])) header button:hover { background: var(--mq-hbtn-hover); }
+/* skinroles: the shell's spine and tape are skin-only; the rom's own look has no such pieces */
+:root:not([data-dsc-skin]) .dex-shell-spine, :root:not([data-dsc-skin]) .dex-shell-tape { display: none; }
+
+.page { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 14px; }
+.card { max-width: 520px; margin: 0 auto; background: var(--mq-card); border: 1px solid var(--mq-rule); border-radius: var(--mq-r); padding: 18px 20px; min-height: 100%; display: flex; flex-direction: column; }
+.step { margin: 0; font-size: var(--mq-fs-xs); letter-spacing: .24em; text-transform: uppercase; color: var(--mq-muted); }
+h1 { font: 400 var(--mq-fs-xl)/1.25 var(--mq-display); margin: 6px 0 14px; }
+#stage { flex: 1; overflow: auto; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { border: 1px solid var(--mq-rule); background: var(--mq-choice); color: var(--mq-choice-ink); border-radius: var(--mq-pill-r); padding: 8px 14px; cursor: pointer; font-size: var(--mq-fs-md); }
+.choice.big { font: 400 var(--mq-fs-lg) var(--mq-display); padding: 8px 16px; }
+.choice:hover, .choice:focus-visible { background: var(--mq-accent-soft); border-color: var(--mq-accent); outline: none; }
+.choice.on { background: var(--mq-chosen); color: var(--mq-chosen-ink); border-color: var(--mq-chosen); }
+.choice.own { border-style: dashed; color: var(--mq-ink-soft); }
+.own-row { display: flex; gap: 8px; margin-top: 12px; }
+.own-row input { flex: 1; min-width: 0; border: 1px solid var(--mq-field-edge); border-radius: var(--mq-r); padding: 8px 10px; background: var(--mq-field); color: var(--mq-field-ink); font: 400 var(--mq-fs-lg) var(--mq-display); }
+.hint { margin: 10px 0 0; min-height: 1.4em; color: var(--mq-ink-soft); font-size: var(--mq-fs-md); font-style: italic; }
+textarea { width: 100%; min-height: 160px; border: 1px solid var(--mq-field-edge); border-radius: var(--mq-r); padding: 10px; background: var(--mq-field); color: var(--mq-field-ink); font-size: var(--mq-fs-md); resize: vertical; }
+.nav { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.nav .status { flex: 1; margin: 0; text-align: center; color: var(--mq-ink-soft); font-size: var(--mq-fs-sm); }
+#go, .again { background: var(--mq-go); color: var(--mq-go-ink); border: 0; border-radius: var(--mq-r); padding: 8px 18px; cursor: pointer; font-size: var(--mq-fs-md); }
+#go:disabled { opacity: .4; cursor: default; }
+.quiet { background: none; border: 0; color: var(--mq-muted); cursor: pointer; font-size: var(--mq-fs-md); }
+.kept { font: 400 var(--mq-fs-xxl) var(--mq-display); text-align: center; margin-top: 30%; color: var(--mq-kept); }
+.kept-after { text-align: center; margin-top: 18px; }
+
+/* scrollbars - DEX tokens, as in cc.tfc */
+::-webkit-scrollbar { width: var(--dex-scroll-size); height: var(--dex-scroll-size); }
+::-webkit-scrollbar-track { background: var(--mq-scroll-track); border-left: 1px solid var(--mq-scroll-rule); }
+::-webkit-scrollbar-thumb { background: var(--mq-scroll-thumb); border: 1px solid var(--mq-scroll-thumb-edge); border-radius: var(--mq-thumb-r); }
+::-webkit-scrollbar-thumb:hover { background: var(--mq-scroll-thumb-hover); }
+::-webkit-scrollbar-corner { background: var(--mq-scroll-track); }

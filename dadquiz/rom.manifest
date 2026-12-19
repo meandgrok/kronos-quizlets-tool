@@ -1,0 +1,15 @@
+{
+  "title": "DADQUIZ",
+  "sku": "kronos.dad",
+  "id": "dadquiz",
+  "profile": "desk",
+  "width": 520,
+  "height": 640,
+  "debug": false,
+  "rom_dir": "rom",
+  "port": 43352,
+  "description": "Doing and Done. Start an activity, mark it done, get gold stars.",
+  "producer_id": "kronos",
+  "producer": "KRONOS",
+  "producer_chip": "kronos"
+}

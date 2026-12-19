@@ -1,0 +1,36 @@
+# wheel.yaml - MOMQUIZ starter tables. Edit freely: add, cut or rename words.
+# Read fresh every time the rom opens. pick_type is fixed per bucket.
+# anger = shapes and sadness = colors are the original picks; the other pick types are suggestions.
+buckets:
+  anger:
+    textures: [livid, irritated, resentful, bitter, frustrated, indignant, jealous, hostile, annoyed, furious, betrayed]
+    pick_type: shapes
+    picks: [spike, jagged star, triangle, broken square, zigzag, spiral, hook, crack, flame, knot]
+  sadness:
+    textures: [forlorn, lonely, grieving, hollow, wistful, disappointed, heavy, homesick, hurt, melancholy, numb]
+    pick_type: colors
+    picks: [slate, indigo, dusty rose, rain grey, faded teal, ash, deep plum, fog white, ink blue]
+  fear:
+    textures: [anxious, uneasy, dread, panicked, insecure, overwhelmed, rattled, wary, worried, frozen]
+    pick_type: weather
+    picks: [fog, distant thunder, hail, sleet, heat haze, gale, black cloud, first drops, static air]
+  joy:
+    textures: [elated, content, playful, proud, grateful, giddy, hopeful, delighted, cozy, free, radiant]
+    pick_type: sounds
+    picks: [bells, birdsong, laughter, crackling fire, wind chimes, a kettle, a drum, a music box, waves]
+  love:
+    textures: [tender, adoring, devoted, warm, longing, safe, fond, close, cherished, open]
+    pick_type: textures to touch
+    picks: [velvet, warm stone, wool, petals, sand, silk, fur, bread crust, moss]
+  surprise:
+    textures: [startled, amazed, confused, awed, jolted, curious, dazed, astonished, bewildered]
+    pick_type: animals
+    picks: [hare, owl, cat, deer, jay, fox, moth, frog, lizard]
+  shame:
+    textures: [embarrassed, guilty, small, exposed, regretful, sheepish, humiliated, unworthy, awkward]
+    pick_type: places
+    picks: [closet, hallway, empty stage, attic, under a bed, waiting room, back row, stairwell]
+  calm:
+    textures: [peaceful, steady, quiet, rested, grounded, mellow, clear, at ease, spacious, still]
+    pick_type: light
+    picks: [dawn, lamplight, candle, moonlight, overcast noon, dusk, window glow, starlight, sunbeam]
