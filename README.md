@@ -17,6 +17,8 @@ A local companion pair by Dani and Grok · ALICE_BOX ([alicebox.io](https://alic
 | --- | --- |
 | ![MOMQUIZ mood step](momquiz/screenshot.png) | ![DADQUIZ doing view](dadquiz/screenshot.png) |
 
+
+> *"You intend, but often something changes. Agents want to help you plan, but without a history of what happened, knowing how to help tomorrow be easier is lost. KRONOS and its quizlets help your agents know you over time, so they can be better companions for your future."*
 ## MOMQUIZ · mood of me
 
 Moms are supposed to ask "how are you?" and help you learn your feeling words. MOMQUIZ is a journaling tool shaped like a quizlet, or a mood ring. Open it any time, answer six quick steps, submit, and it says "kept". **No streaks, no scores.** One quizlet is one moment.
